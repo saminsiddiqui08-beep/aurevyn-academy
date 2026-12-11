@@ -1,0 +1,156 @@
+.first-light-veil {
+  display: none;
+}
+
+html.first-light .first-light-veil {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100svh;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #f7f4ee;
+  color: #0f1b2d;
+  animation: fl-lift 620ms cubic-bezier(0.65, 0, 0.35, 1) 980ms both;
+}
+
+html.first-light-skip .first-light-veil {
+  animation: fl-fade 240ms ease-out both;
+}
+
+.fl-edge {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12vh;
+}
+
+.fl-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+html.first-light .fl-center [data-draw] {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: fl-draw 640ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+html.first-light .fl-center [data-draw]:nth-of-type(2) {
+  animation-delay: 90ms;
+}
+
+html.first-light .fl-center [data-draw]:nth-of-type(3) {
+  animation-delay: 300ms;
+}
+
+html.first-light .fl-center [data-node] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fl-node 520ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both;
+}
+
+html.first-light .fl-coords {
+  color: #0b6660;
+  clip-path: inset(0 100% 0 0);
+  animation: fl-tick 520ms steps(19, end) 420ms forwards;
+}
+
+html.first-light main,
+html.first-light [data-header] {
+  pointer-events: none;
+}
+
+.hero.hero-enter .hero-line-inner {
+  animation: hero-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero.hero-enter .hero-line:nth-child(2) .hero-line-inner {
+  animation-delay: 80ms;
+}
+
+.hero.hero-enter .hero-support,
+.hero.hero-enter .hero-actions {
+  animation: fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 1250ms both;
+}
+
+.hero.hero-enter .hero-support,
+.hero.hero-enter .hero-actions {
+  animation-delay: 200ms;
+}
+
+.hero.hero-enter .hero-actions .btn-secondary .btn-label {
+  animation: underline-in 800ms cubic-bezier(0.65, 0, 0.35, 1) 1500ms both;
+}
+
+.hero.hero-enter .hero-actions .btn-secondary .btn-label {
+  animation-delay: 400ms;
+}
+
+@keyframes fl-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fl-node {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fl-tick {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fl-lift {
+  to {
+    transform: translate3d(0, -115%, 0);
+  }
+}
+
+@keyframes fl-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+    filter: blur(8px);
+  }
+  60% {
+    filter: blur(0);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes underline-in {
+  from {
+    background-size: 0% 1px;
+  }
+  to {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.first-light .first-light-veil {
+    display: none;
+  }
+}

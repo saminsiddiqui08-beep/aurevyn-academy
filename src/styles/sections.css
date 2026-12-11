@@ -1,0 +1,83 @@
+.pathway-svg [data-pathway-line] {
+  stroke-dasharray: none;
+}
+
+.pathway.is-enhanced .pathway-track {
+  height: 300vh;
+}
+
+.pathway.is-enhanced .pathway-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pathway.is-enhanced .pathway-stage ol {
+  padding-bottom: 0;
+}
+
+.pathway.is-enhanced .station-photo {
+  aspect-ratio: auto;
+  height: min(47vh, 30rem);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pathway-vline {
+      transform-origin: top;
+      animation: vline-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% exit 60%;
+    }
+  }
+}
+
+@keyframes vline-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.river-stage {
+  display: none;
+}
+
+.river-dive {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .river.is-enhanced .river-stage {
+    display: block;
+  }
+  .river.is-enhanced .river-inline-photo {
+    display: none;
+  }
+  .river.is-enhanced .river-dive {
+    display: block;
+  }
+}
+
+.river-image {
+  will-change: auto;
+}
+
+.river-note-label {
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.river-image.is-current .river-note-label {
+  opacity: 1;
+  transition-delay: 500ms;
+}
+
+.river:not(.is-enhanced) .river-note-label {
+  opacity: 1;
+}

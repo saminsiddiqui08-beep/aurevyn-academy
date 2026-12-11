@@ -1,0 +1,191 @@
+.hero-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(10 18 32 / 0.7) 0%,
+      rgb(10 18 32 / 0.42) 36%,
+      rgb(10 18 32 / 0.04) 68%
+    ),
+    linear-gradient(0deg, rgb(10 18 32 / 0.78) 0%, rgb(10 18 32 / 0) 46%),
+    linear-gradient(180deg, rgb(10 18 32 / 0.5) 0%, rgb(10 18 32 / 0) 24%);
+}
+
+@media (orientation: portrait) {
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(10 18 32 / 0.62) 0%,
+      rgb(10 18 32 / 0.3) 34%,
+      rgb(10 18 32 / 0.42) 58%,
+      rgb(10 18 32 / 0.86) 100%
+    );
+  }
+}
+
+.hero-img {
+  object-position: var(--focal-wide, 50% 50%);
+}
+
+@media (orientation: portrait) {
+  .hero-img {
+    object-position: var(--focal-tall, 50% 50%);
+  }
+}
+
+.hero-drift {
+  transform-origin: 60% 45%;
+  animation: hero-drift 20s var(--ease-in-out) infinite alternate;
+  animation-play-state: paused;
+}
+
+.hero-stage[data-active="true"] .hero-drift {
+  animation-play-state: running;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+html[data-mode="morning"] .hero-scene[data-scene="evening"],
+html[data-mode="evening"] .hero-scene[data-scene="morning"] {
+  display: none;
+}
+
+html .hero.is-settled .hero-scene {
+  display: block;
+  transition: opacity 1200ms var(--ease-in-out);
+}
+
+html[data-mode="morning"] .hero.is-settled .hero-scene[data-scene="evening"],
+html[data-mode="evening"] .hero.is-settled .hero-scene[data-scene="morning"] {
+  opacity: 0;
+}
+
+.hero:not(.is-settled) [data-depth] {
+  display: none;
+}
+
+.hero.is-settled [data-depth] {
+  animation: depth-in 1400ms var(--ease-out) both;
+}
+
+@keyframes depth-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-jali {
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0%, #000 6%, transparent 13%),
+    linear-gradient(0deg, #000 0%, #000 5%, transparent 11%);
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 6%, transparent 13%),
+    linear-gradient(0deg, #000 0%, #000 5%, transparent 11%);
+  filter: brightness(0.78) saturate(0.95);
+  transition: filter 1200ms var(--ease-in-out);
+}
+
+@media (orientation: portrait) {
+  .hero-jali {
+    -webkit-mask-image:
+      linear-gradient(90deg, #000 0%, #000 6%, transparent 14%),
+      linear-gradient(0deg, #000 0%, #000 4%, transparent 9%);
+    mask-image:
+      linear-gradient(90deg, #000 0%, #000 6%, transparent 14%),
+      linear-gradient(0deg, #000 0%, #000 4%, transparent 9%);
+  }
+}
+
+html[data-mode="evening"] .hero-jali {
+  filter: brightness(0.42) saturate(0.85);
+}
+
+.hero-leaves {
+  filter: brightness(0.92);
+  transition: filter 1200ms var(--ease-in-out);
+}
+
+html[data-mode="evening"] .hero-leaves {
+  filter: brightness(0.38) saturate(0.7);
+}
+
+.hero-title {
+  text-shadow: 0 2px 40px rgb(5 10 20 / 0.28);
+}
+
+.hero .hero-gradient {
+  background-image: linear-gradient(100deg, #f4bb5e 0%, #eab56b 34%, #8ad8cd 74%, #62cabe 100%);
+  text-shadow: none;
+}
+
+.hero-support {
+  text-shadow: 0 1px 18px rgb(5 10 20 / 0.35);
+}
+
+.scroll-cue path {
+  stroke-dasharray: 80;
+  animation: cue-draw 2.8s var(--ease-draw) infinite;
+}
+
+@keyframes cue-draw {
+  0% {
+    stroke-dashoffset: 80;
+  }
+  55% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -80;
+  }
+}
+
+.bottom-sheet {
+  animation: sheet-up var(--dur-3) var(--ease-out) both;
+}
+
+.sheet-backdrop {
+  animation: menu-in var(--dur-3) var(--ease-out) both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.finder-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.8;
+}
+
+[data-hero-contours],
+[data-hero-light] {
+  z-index: 4;
+}
+
+[data-hero-light] {
+  mix-blend-mode: screen;
+}
+
+html .hero.is-wiping .hero-scene {
+  transition: none;
+}
+
+.hero.dive-on {
+  height: 200vh;
+  pointer-events: none;
+}
+
+.hero.dive-on .hero-stage {
+  pointer-events: auto;
+}
+
+.hero.dive-on + .philosophy {
+  margin-top: -100vh;
+}

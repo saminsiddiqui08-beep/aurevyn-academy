@@ -1,0 +1,222 @@
+@layer components {
+  .app-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition:
+      background-color var(--dur-1) var(--ease-out),
+      color var(--dur-1),
+      transform var(--dur-1) var(--ease-out),
+      border-color var(--dur-1);
+  }
+
+  .app-btn:active {
+    transform: scale(0.98);
+  }
+
+  .app-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .app-btn-primary {
+    background: var(--academic-blue);
+    color: #fff;
+  }
+
+  .app-btn-primary:hover {
+    background: #2139a8;
+  }
+
+  .app-btn-quiet {
+    border: 1px solid var(--line-strong);
+    background: rgb(255 255 255 / 0.7);
+  }
+
+  .app-btn-quiet:hover {
+    background: #fff;
+  }
+
+  .app-btn-danger {
+    background: #9a3b2e;
+    color: #fff;
+  }
+
+  .app-btn-danger:hover {
+    background: #7f2f24;
+  }
+
+  .app-input {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .app-input:focus-visible {
+    outline: none;
+    border-color: var(--academic-blue);
+    box-shadow: 0 0 0 3px rgb(42 71 201 / 0.22);
+  }
+
+  .app-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .app-drawer {
+    animation: drawer-in var(--dur-2) var(--ease-out) both;
+  }
+
+  .app-fade {
+    animation: menu-in var(--dur-2) var(--ease-out) both;
+  }
+
+  .app-pop {
+    animation: pop-in var(--dur-2) var(--ease-out) both;
+  }
+
+  .status-badge {
+    background: color-mix(in oklab, var(--status) 12%, white);
+    color: color-mix(in oklab, var(--status) 92%, black);
+    transition:
+      background-color var(--dur-2),
+      color var(--dur-2);
+  }
+
+  .status-badge.is-pulsing {
+    animation: badge-ring 900ms var(--ease-out);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgb(15 27 45 / 0.06),
+      rgb(15 27 45 / 0.12),
+      rgb(15 27 45 / 0.06)
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+  }
+
+  .bar-fill {
+    transition: width var(--dur-3) var(--ease-out);
+  }
+
+  .done-tick path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 0;
+    animation: tick-draw var(--dur-2) var(--ease-draw) both;
+  }
+
+  .cal-day-highlight {
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      width var(--dur-2) var(--ease-out);
+  }
+
+  .apply-step.from-right {
+    animation: step-in-right var(--dur-3) var(--ease-out) both;
+  }
+
+  .apply-step.from-left {
+    animation: step-in-left var(--dur-3) var(--ease-out) both;
+  }
+
+  .route-progress {
+    transition: width var(--dur-4) var(--ease-out);
+  }
+
+  .apply-route [data-state="current"] .route-dot {
+    animation: node-pulse 2.2s var(--ease-in-out) infinite;
+  }
+
+  .reference-stamp {
+    animation: stamp-press 520ms var(--ease-out) 120ms both;
+  }
+
+  .reference-stamp .stamp-ring {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: stamp-ring 900ms var(--ease-out) 300ms both;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translate3d(32px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes badge-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--status) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--status) 0%, transparent);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes step-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+}
+
+@keyframes step-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+}
+
+@keyframes stamp-ring {
+  from {
+    stroke-width: 8;
+    opacity: 0.2;
+  }
+  to {
+    stroke-width: 2;
+    opacity: 1;
+  }
+}
